@@ -9,9 +9,41 @@
     #crochet-flow .screen{border-radius:7px} #crochet-flow .nav{border-bottom:1px solid var(--line);padding:16px;flex-wrap:wrap} #crochet-flow .brand{font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:19px;color:var(--ink);letter-spacing:-.035em} #crochet-flow .brand:before{content:'cc';font-family:Caprasimo,Georgia,serif;font-size:13px;background:var(--pink);color:var(--accent);padding:5px 6px;border-radius:5px;margin-right:8px} #crochet-flow h2{font-family:Caprasimo,Georgia,serif;font-size:27px;font-weight:400;letter-spacing:-.025em;line-height:1.15} #crochet-flow h3{font-family:Lora,Georgia,serif;font-size:15px;font-weight:600} #crochet-flow .body> .section:first-child p{font-family:Lora,Georgia,serif;font-style:italic;font-size:14px} #crochet-flow .cardmini{border-radius:5px} #crochet-flow .value,#crochet-flow .action{border-radius:4px} #crochet-flow .secondary{background:var(--pink);border-color:transparent;color:var(--ink)} #crochet-flow .rule{background:var(--accent);opacity:.7} #crochet-flow .width-edit{display:flex;align-items:center;gap:7px} #crochet-flow .width-edit .value{flex:1} #crochet-flow .width-control{border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:16px;color:var(--accent);font-weight:600;background:var(--paper)} #crochet-flow .counter-concept{background:var(--pink);padding:11px;border-radius:5px;display:flex;flex-direction:column;gap:8px} #crochet-flow .counter-top{display:flex;justify-content:space-between;align-items:center;gap:6px} #crochet-flow .counter-count{font-family:Caprasimo,Georgia,serif;font-size:22px;color:var(--ink)} #crochet-flow .counter-concept .small{color:var(--ink)} #crochet-flow .counter-concept .progressbar{background:var(--paper)} #crochet-flow .counter-concept .action{padding:8px 10px}
     #crochet-flow{--raised:light-dark(#fffcf7,#353034)} #crochet-flow .cardmini,#crochet-flow .value,#crochet-flow .width-control,#crochet-flow .summary>div,#crochet-flow .yarn-editor{background:var(--raised)} #crochet-flow .future{background:var(--raised);border-style:dashed} #crochet-flow .yarn-editor{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:5px;padding:10px} #crochet-flow .yarn-editor .value{width:100%;min-width:0;font-family:system-ui,sans-serif;color:var(--ink);font-size:14px} #crochet-flow .yarn-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px} #crochet-flow .colour-choice{display:flex;gap:5px;align-items:center} #crochet-flow input[type=color]{flex:0 0 38px;width:38px;height:34px;padding:3px;border:1px solid var(--line);border-radius:4px;background:var(--raised)} #crochet-flow input.hex-value{min-width:0;width:100%;font-family:monospace} #crochet-flow input[aria-invalid=true]{border-color:#af4242} #crochet-flow .error{font-size:11px;color:light-dark(#9d3131,#ffb4b4);margin:0} #crochet-flow .stage:first-child{--beige:#c7b49c;--white:#f7f2e8} #crochet-flow .yarn-progress-a{background:var(--beige)!important} #crochet-flow .yarn-progress-b{background:var(--white)!important;border:0;opacity:1!important} #crochet-flow .field label{font-size:11px;color:var(--sub)}
     #crochet-flow .yarn-grid{position:relative} #crochet-flow .colour-trigger{width:100%;font:inherit;color:var(--ink);text-align:left;gap:6px;min-height:35px;justify-content:flex-start} #crochet-flow .colour-trigger .chevron{margin-left:auto;color:var(--sub)} #crochet-flow .picker-popup{position:absolute;left:0;right:0;z-index:5;padding:13px;border:1px solid var(--line);background:var(--raised);border-radius:7px;box-shadow:0 10px 24px #0003;display:flex;flex-direction:column;gap:9px} #crochet-flow .picker-popup[hidden]{display:none} #crochet-flow .picker-popup input{font-family:system-ui,sans-serif;font-size:14px;width:100%;min-width:0;background:var(--raised)} #crochet-flow .picker-popup .field{display:flex;gap:4px} #crochet-flow .picker-popup .value{display:block;width:100%;min-width:0} #crochet-flow .picker-popup .hue-control{appearance:none;background:linear-gradient(to right,red,yellow,lime,cyan,blue,magenta,red);height:10px;border-radius:10px;margin:6px 0} #crochet-flow .spectrum{width:100%;height:107px;position:relative;border:1px solid var(--line);border-radius:4px;touch-action:none;display:block;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(var(--hue),100%,50%))} #crochet-flow .dot{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #444;pointer-events:none} #crochet-flow .rgb-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px} #crochet-flow .picker-popup .btn-done{border:0;width:100%;font-family:inherit} #crochet-flow .picker-popup .title-row{display:flex;justify-content:space-between;align-items:center} #crochet-flow .picker-popup .title-row .small{font-size:12px} #crochet-flow .picker-popup .colour-name{font-size:13px} #crochet-flow .picker-popup .error[hidden]{display:none}
+    /* Reviewed states and responsive layouts */
+    #crochet-flow{color-scheme:light;--error:#9d3131}
+    #crochet-flow [hidden]{display:none!important}
+    #crochet-flow .review-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--raised)}
+    #crochet-flow .review-controls>div{grid-column:1/-1}
+    #crochet-flow .review-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px}
+    #crochet-flow select{font:inherit;min-width:0;border:1px solid var(--line);border-radius:4px;background:var(--raised);color:var(--ink);padding:8px}
+    #crochet-flow .notice{border:1px solid var(--line);background:var(--raised);border-radius:5px;padding:10px;display:flex;flex-direction:column;gap:6px}
+    #crochet-flow .notice.warning{border-color:var(--error)}
+    #crochet-flow .notice.warning h3{color:var(--error)}
+    #crochet-flow .value.invalid{border-color:var(--error)}
+    #crochet-flow .action{border:1px solid transparent;font-family:inherit;min-height:40px}
+    #crochet-flow .action:disabled{background:#dfd2c8;color:#655c59;border-color:#c8b9ae;cursor:not-allowed}
+    #crochet-flow :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    #crochet-flow .over-budget .yarn-line b{color:var(--error)}
+    #crochet-flow .over-budget .progressbar span{background:var(--error)!important}
+    #crochet-flow .colour-trigger{min-height:44px}
+    @media(max-width:740px){
+      #crochet-flow .review-controls{grid-template-columns:1fr}
+      #crochet-flow .designer{grid-template-columns:1fr}
+      #crochet-flow .designer .blanket{width:100%;max-width:320px;align-self:center}
+      #crochet-flow .action,#crochet-flow .width-control{min-height:44px}
+      #crochet-flow .width-control{min-width:44px;text-align:center}
+      #crochet-flow .picker-popup{position:relative;top:auto!important;grid-column:1/-1;box-shadow:none}
+      #crochet-flow .picker-popup input,#crochet-flow select{font-size:16px}
+    }
   </style>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;display=swap">
-  <div class="flow">
+  <div class="review-controls" aria-label="Mockup state controls">
+  <div><h3>Preview interface states</h3><p>These controls are for reviewing the mockups, not part of the application.</p></div>
+  <label>Home <select id="home-state"><option value="new">First visit</option><option value="saved">Saved project</option><option value="replace">Replace project confirmation</option></select></label>
+  <label>Project setup <select id="setup-state"><option value="example">Completed example</option><option value="empty">Empty form</option><option value="invalid">Invalid input</option><option value="infeasible">No feasible design</option></select></label>
+  <label>Designer &amp; export <select id="budget-state"><option value="ok">Within yarn budget</option><option value="over">Over yarn budget</option></select></label>
+</div>
+<div class="flow">
     <section class="stage" id="home" aria-label="Homepage mockup">
       <div class="stage-label"><strong>Home &amp; style selection</strong><span>Choose style →</span></div>
       <div class="screen">
@@ -22,7 +54,8 @@
             <div class="cardmini"><div class="blanket mini" role="img" aria-label="Beige and cream striped blanket"></div><div class="section" style="flex:1;gap:3px"><h3>Striped rectangle</h3><p>Two colours, custom stripes and an optional border.</p><span class="small" style="color:var(--accent);font-weight:600">Design a blanket →</span></div></div>
             <div class="cardmini future"><div class="placeholder" aria-hidden="true">▦</div><div class="section" style="gap:3px"><h3>More blanket styles</h3><p>Not available yet.</p></div></div>
           </div>
-          <div class="rule"></div><div class="section"><h3>Already started a design?</h3><p>Resume a saved design on this browser.</p><span class="action secondary">Continue saved design</span></div>
+          <div id="resume-project" class="section" hidden><div class="rule"></div><h3>Your saved blanket</h3><div class="cardmini"><div class="blanket mini" role="img" aria-label="Saved blanket"></div><div class="section"><p>Striped rectangle · 82 × 65 cm</p><span class="small" style="color:var(--accent);font-weight:600">Resume design →</span></div></div><p>Saved on this browser. Starting a new blanket replaces this project.</p></div>
+          <div id="replace-project" class="notice" hidden><h3>Start a new blanket?</h3><p>Your current saved design will be replaced. Export its pattern first if you want to keep it.</p><div class="actions"><span class="action secondary">Cancel</span><span class="action">Replace design</span></div></div>
         </div>
       </div>
     </section>
@@ -34,8 +67,8 @@
           <div class="section"><h2>What yarn do you have?</h2><p>Striped rectangle · two colours</p></div>
           <div class="section"><h3>Your yarn</h3>
             <div class="fields yarn-grid">
-              <div class="field">Colour A<button type="button" id="yarn-a-trigger" class="value colour-trigger" aria-expanded="false" aria-controls="colour-popup"><span class="swatch beige"></span><span id="yarn-a-label">Beige</span><span class="chevron" aria-hidden="true">⌄</span></button></div><div class="field">Weight available<div class="value">200 <span class="small">g</span></div></div>
-              <div class="field">Colour B<button type="button" id="yarn-b-trigger" class="value colour-trigger" aria-expanded="false" aria-controls="colour-popup"><span class="swatch white"></span><span id="yarn-b-label">Cream</span><span class="chevron" aria-hidden="true">⌄</span></button></div><div class="field">Weight available<div class="value">100 <span class="small">g</span></div></div>
+              <div class="field">Colour A<button type="button" id="yarn-a-trigger" class="value colour-trigger" aria-expanded="false" aria-controls="colour-popup"><span class="swatch beige"></span><span id="yarn-a-label">Beige</span><span class="chevron" aria-hidden="true">⌄</span></button></div><div class="field">Weight available<div id="weight-a" class="value" data-example="200" data-unit="g">200 <span class="small">g</span></div><p id="weight-error" class="error" hidden>Enter a weight greater than 0 g.</p></div>
+              <div class="field">Colour B<button type="button" id="yarn-b-trigger" class="value colour-trigger" aria-expanded="false" aria-controls="colour-popup"><span class="swatch white"></span><span id="yarn-b-label">Cream</span><span class="chevron" aria-hidden="true">⌄</span></button></div><div class="field">Weight available<div id="weight-b" class="value" data-example="100" data-unit="g">100 <span class="small">g</span></div></div>
               <div class="picker-popup" id="colour-popup" aria-label="Colour picker" hidden>
                 <div class="title-row"><h3 id="picker-heading">Choose colour</h3><span class="small" id="picker-current">#C7B49C</span></div>
                 <button type="button" class="spectrum" id="picker-spectrum" aria-label="Choose saturation and brightness; arrow keys adjust" style="--hue:34"><span id="picker-dot" class="dot" style="left:20%;top:22%"></span></button>
@@ -50,8 +83,9 @@
             <datalist id="crochet-colour-names"><option value="Beige"><option value="Cream"><option value="Black"><option value="White"><option value="Navy"><option value="Blush"><option value="Teal"><option value="Red"><option value="Green"><option value="Lilac"></datalist>
             <div class="field">Safety margin<div class="value">10 <span class="small">%</span></div></div>
           </div>
-          <div class="section"><h3>Your gauge swatch</h3><p>Measure and weigh a swatch, then unravel it to reuse the yarn.</p><div class="fields"><div class="field">Width<div class="value">10 <span class="small">cm</span></div></div><div class="field">Height<div class="value">10 <span class="small">cm</span></div></div><div class="field">Stitches<div class="value">10</div></div><div class="field">Rows<div class="value">10</div></div><div class="field">Swatch weight<div class="value">5 <span class="small">g</span></div></div><div class="field">Preferred body width<div class="value">80 <span class="small">cm</span></div></div></div></div>
-          <span class="action">Generate my blanket</span>
+          <div class="section"><h3>Your gauge swatch</h3><p>Measure and weigh a swatch, then unravel it to reuse the yarn.</p><div class="fields"><div class="field">Width<div class="value" data-example="10" data-unit="cm">10 <span class="small">cm</span></div></div><div class="field">Height<div class="value" data-example="10" data-unit="cm">10 <span class="small">cm</span></div></div><div class="field">Stitches<div class="value" data-example="10">10</div></div><div class="field">Rows<div class="value" data-example="10">10</div></div><div class="field">Swatch weight<div class="value" data-example="5" data-unit="g">5 <span class="small">g</span></div></div></div></div>
+          <div class="section"><h3>Blanket size</h3><p>We calculate the largest feasible blanket using your available yarn.</p><div class="field">Size preference<select id="size-mode" class="value"><option>Body width</option><option>Aspect ratio</option></select></div><div class="field" id="width-mode">Preferred body width<div class="value" data-example="80" data-unit="cm">80 <span class="small">cm</span></div></div><div class="fields" id="ratio-mode" hidden><div class="field">Width ratio<div class="value" data-example="4">4</div></div><div class="field">Height ratio<div class="value" data-example="3">3</div></div></div></div>
+          <div id="infeasible-message" class="notice warning" hidden role="status"><h3>No feasible two-colour blanket at this width</h3><p>Try a smaller body width or a different aspect ratio, or increase the available yarn. Both colours need enough yarn for at least one row.</p></div><button id="generate-example" class="action" type="button">Generate my blanket</button>
         </div>
       </div>
     </section>
@@ -61,9 +95,9 @@
         <div class="nav"><span class="brand">crochet calculator.</span><span>Home / Designer</span></div>
         <div class="body">
           <div class="section"><h2>Design your blanket</h2><p>Automatically suggested from your yarn and gauge.</p></div>
-          <div class="section" style="gap:5px"><div class="field">Blanket body width (before border)</div><div class="width-edit"><span class="width-control">−</span><div class="value">80 <span class="small">cm</span></div><span class="width-control">+</span></div><div class="small">80 stitches · change width to explore yarn requirements</div></div>
-          <div class="designer"><div class="section"><div class="blanket" role="img" aria-label="Seven horizontal stripes with cream border"></div><div class="metric">82 × 65 cm</div><div class="small">Finished size · 80 stitches × 63 body rows</div><div class="section" style="gap:5px"><div class="yarn-line"><span class="swatch beige"></span> Beige <b>180 / 180 g</b></div><div class="progressbar"><span style="width:100%;background:var(--beige)"></span></div><div class="yarn-line"><span class="swatch white"></span> Cream <b>86.5 / 90 g</b></div><div class="progressbar"><span style="width:96.1%;background:var(--beige);opacity:.5"></span></div><div class="small">Usable yarn after 10% margin</div></div><div class="status">✓ Within yarn budget</div></div>
-          <div class="section"><h3>Stripes</h3><div class="stripe-row"><span class="swatch beige"></span> Beige <b>15 rows</b></div><div class="stripe-row"><span class="swatch white"></span> Cream <b>6 rows</b></div><div class="stripe-row"><span class="swatch beige"></span> Beige <b>15 rows</b></div><div class="stripe-row"><span class="swatch white"></span> Cream <b>6 rows</b></div><div class="stripe-row"><span class="swatch beige"></span> Beige <b>7 rows</b></div><div class="stripe-row"><span class="swatch white"></span> Cream <b>6 rows</b></div><div class="stripe-row"><span class="swatch beige"></span> Beige <b>8 rows</b></div><div class="small" style="color:var(--accent)">+ Add stripe · Edit / reorder</div><div class="rule"></div><h3>Border</h3><div class="field">Colour<div class="value"><span class="swatch white"></span> Cream</div></div><div class="field">Width<div class="value">1 <span class="small">cm</span></div></div></div></div>
+          <div class="section" style="gap:5px"><div class="field">Blanket body width (before border)</div><div class="width-edit"><span class="width-control">−</span><div id="designer-width" class="value">80 <span class="small">cm</span></div><span class="width-control">+</span></div><div class="small"><span id="designer-stitches">80</span> stitches · change width to explore yarn requirements</div></div>
+          <div class="designer"><div class="section"><div class="blanket" role="img" aria-label="Seven horizontal stripes with cream border"></div><div id="designer-size" class="metric">82 × 65 cm</div><div id="designer-dimensions" class="small">Finished size · 80 stitches × 63 body rows</div><div class="section" style="gap:5px"><div class="yarn-line"><span class="swatch beige"></span> Beige <b id="usage-a">180 / 180 g</b></div><div class="progressbar"><span style="width:100%;background:var(--beige)"></span></div><div class="yarn-line"><span class="swatch white"></span> Cream <b id="usage-b">86.5 / 90 g</b></div><div class="progressbar"><span style="width:96.1%;background:var(--beige);opacity:.5"></span></div><div class="small">Usable yarn after 10% margin</div></div><div id="budget-ok" class="status">✓ Within yarn budget</div><div id="budget-warning" class="notice warning" role="status" hidden><h3>Over your yarn budget</h3><p>Beige: 22.5 g over · Cream: 6.5 g over.</p><p>Reduce width, edit stripes, reduce or remove the border, or add yarn. Your edits are kept until you change or regenerate them.</p><p>Export is unavailable until both colours are within budget.</p></div></div>
+          <div class="section"><h3>Stripes</h3><div class="stripe-row"><span class="swatch beige"></span> Beige <b>15 rows</b></div><div class="stripe-row"><span class="swatch white"></span> Cream <b>6 rows</b></div><div class="stripe-row"><span class="swatch beige"></span> Beige <b>15 rows</b></div><div class="stripe-row"><span class="swatch white"></span> Cream <b>6 rows</b></div><div class="stripe-row"><span class="swatch beige"></span> Beige <b>7 rows</b></div><div class="stripe-row"><span class="swatch white"></span> Cream <b>6 rows</b></div><div class="stripe-row"><span class="swatch beige"></span> Beige <b>8 rows</b></div><div class="small" style="color:var(--accent)">+ Add stripe · Edit / reorder</div><div class="rule"></div><h3>Border</h3><div class="field">Border<div class="value">Enabled <span class="small">⌄</span></div></div><div class="field">Colour<div class="value"><span class="swatch white"></span> Cream</div></div><div class="field">Width<div class="value">1 <span class="small">cm</span></div></div></div></div>
           <div class="actions"><span class="action secondary">Regenerate</span><span class="action">Review pattern</span></div>
         </div>
       </div>
@@ -74,14 +108,14 @@
         <div class="nav"><span class="brand">crochet calculator.</span><span>Home / Pattern</span></div>
         <div class="body">
           <div class="section"><h2>Your blanket pattern</h2><p>Striped rectangle with cream border.</p></div>
-          <div class="cardmini"><div class="blanket mini" role="img" aria-label="Finished striped blanket preview"></div><div class="section" style="gap:3px"><div class="metric">82 × 65 cm</div><p>80 stitches per row · 63 body rows</p><p>Estimated yarn: 266.5 g</p></div></div>
-          <div class="section"><h3>Instructions</h3><p>Work 80 stitches per row using the stitch and hook from your swatch.</p><div class="pattern"><div class="row"><span class="swatch beige"></span> Rows 1–15 · Beige</div><b>15 rows</b><div class="row"><span class="swatch white"></span> Rows 16–21 · Cream</div><b>6 rows</b><div class="row"><span class="swatch beige"></span> Rows 22–36 · Beige</div><b>15 rows</b><div class="row"><span class="swatch white"></span> Rows 37–42 · Cream</div><b>6 rows</b><div class="row"><span class="swatch beige"></span> Rows 43–49 · Beige</div><b>7 rows</b><div class="row"><span class="swatch white"></span> Rows 50–55 · Cream</div><b>6 rows</b><div class="row"><span class="swatch beige"></span> Rows 56–63 · Beige</div><b>8 rows</b></div><div class="rule"></div><p>Finish with a 1 cm cream border. Allow approximately 14.5 g of cream yarn for the border.</p></div>
-          <div class="actions"><span class="action secondary">Copy instructions</span><span class="action">Download pattern</span></div><div class="small">Saved to this browser · Return to designer to edit</div>
+          <div class="cardmini"><div class="blanket mini" role="img" aria-label="Finished striped blanket preview"></div><div class="section" style="gap:3px"><div id="pattern-size" class="metric">82 × 65 cm</div><p id="pattern-dimensions">80 stitches per row · 63 body rows</p><p id="pattern-yarn">Estimated yarn: 266.5 g</p><p id="pattern-budgets">Beige 180 / 180 g · Cream 86.5 / 90 g</p><p>Usable budgets include a 10% safety margin.</p></div></div>
+          <div class="section"><h3>Instructions</h3><p id="pattern-stitch-instructions">Work 80 stitches per row using the stitch and hook from your swatch.</p><div class="pattern"><div class="row"><span class="swatch beige"></span> Rows 1–15 · Beige</div><b>15 rows</b><div class="row"><span class="swatch white"></span> Rows 16–21 · Cream</div><b>6 rows</b><div class="row"><span class="swatch beige"></span> Rows 22–36 · Beige</div><b>15 rows</b><div class="row"><span class="swatch white"></span> Rows 37–42 · Cream</div><b>6 rows</b><div class="row"><span class="swatch beige"></span> Rows 43–49 · Beige</div><b>7 rows</b><div class="row"><span class="swatch white"></span> Rows 50–55 · Cream</div><b>6 rows</b><div class="row"><span class="swatch beige"></span> Rows 56–63 · Beige</div><b>8 rows</b></div><div class="rule"></div><p>Finish with a 1 cm cream border. Allow approximately <span id="border-weight">14.5</span> g of cream yarn for the border.</p></div>
+          <div class="notice warning" id="export-warning" hidden role="status"><h3>Export unavailable</h3><p>This design exceeds the usable yarn budget. Return to the designer and adjust your design before copying or downloading.</p><span class="small" style="color:var(--accent);font-weight:600">← Return to designer</span></div><div class="actions"><button id="copy-example" class="action secondary" type="button">Copy instructions</button><button id="download-example" class="action" type="button">Download pattern</button></div><div class="small">One active project saved to this browser · Return to designer to edit</div>
         </div>
       </div>
     </section>
   </div>
-  <div class="illustrative">Interactive colour preview · other controls are static examples.</div>
+  <div class="illustrative">Interactive colour picker and review state selectors · application actions and form values are static design examples. No application data is saved or exported by this mockup.</div>
   <script>
     (() => {
       const root = document.getElementById('crochet-flow');
@@ -93,7 +127,7 @@
         const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walker.nextNode())) {
-          if (/\b(beige|cream)\b/i.test(node.nodeValue)) templates.push({node,initial:node.nodeValue});
+          if (node.parentElement.id!=='pattern-budgets' && /\b(beige|cream)\b/i.test(node.nodeValue)) templates.push({node,initial:node.nodeValue});
         }
         for (const el of stage.querySelectorAll('.blanket')) el.setAttribute('aria-label','Preview of striped blanket using selected yarn colours');
       }
@@ -108,7 +142,7 @@
       function rgbToHsv(arr){let [r,g,b]=arr.map(v=>v/255),v=Math.max(r,g,b),min=Math.min(r,g,b),d=v-min,h=0;if(d){h=v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;h*=60;}return[h,v?d/v:0,v];}
       function hsvToRgb([h,s,v]){let f=n=>{let k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1));};return[5,3,1].map(n=>f(n)*255);}
       function showFields(){const c=colours[active],values=fromHex(c);hex.value=c;rgb.forEach((el,i)=>el.value=values[i]);hue.value=hsv[0];spectrum.style.setProperty('--hue',hsv[0]);dot.style.left=hsv[1]*100+'%';dot.style.top=(1-hsv[2])*100+'%';q('picker-current').textContent=c;error.hidden=true;hex.removeAttribute('aria-invalid');}
-      function updateLabel(){q('yarn-'+active+'-label').textContent=currentNames[active];updateNames();}
+      function updateLabel(){q('yarn-'+active+'-label').textContent=currentNames[active];updateNames();showBudget();}
       function setColour(c,rename=true,keepHsv=false){colours[active]=c;if(!keepHsv)hsv=rgbToHsv(fromHex(c));root.style.setProperty(active==='a'?'--beige':'--white',c);if(rename){const match=Object.keys(named).find(n=>named[n]===c);if(match){currentNames[active]=match.charAt(0).toUpperCase()+match.slice(1);}else if(named[currentNames[active].toLowerCase()]){currentNames[active]='Custom colour';}name.value=currentNames[active];updateLabel();}showFields();}
       function close(){if(active)q('yarn-'+active+'-trigger').setAttribute('aria-expanded','false');popup.hidden=true;active=null;}
       function open(key){if(active===key){close();return;}close();active=key;const trigger=q('yarn-'+key+'-trigger');trigger.setAttribute('aria-expanded','true');q('picker-heading').textContent='Choose colour '+key.toUpperCase();popup.style.top=(trigger.offsetTop+trigger.offsetHeight+5)+'px';name.value=currentNames[key];hsv=rgbToHsv(fromHex(colours[key]));showFields();popup.hidden=false;}
@@ -119,6 +153,43 @@
       name.addEventListener('input',()=>{const label=name.value.trim();currentNames[active]=label||'Colour '+active.toUpperCase();if(named[label.toLowerCase()])setColour(named[label.toLowerCase()],false);updateLabel();});
       hex.addEventListener('input',()=>{const v=hex.value.trim();if(/^#?[0-9a-f]{6}$/i.test(v)){setColour('#'+v.replace(/^#/,'').toUpperCase());}else{hex.setAttribute('aria-invalid','true');error.hidden=false;}});
       rgb.forEach(el=>el.addEventListener('input',()=>{const values=rgb.map(el=>Number(el.value));if(rgb.every(el=>el.value!==''&&el.validity.valid)&&values.every(v=>Number.isInteger(v)&&v>=0&&v<=255))setColour(toHex(values));else error.hidden=false;}));
+      const homeState=q('home-state'),setupState=q('setup-state'),budgetState=q('budget-state');
+      function showHome(){q('resume-project').hidden=homeState.value==='new';q('replace-project').hidden=homeState.value!=='replace';}
+      function showSetup(){
+        const state=setupState.value,empty=state==='empty',invalid=state==='invalid',infeasible=state==='infeasible';
+        for(const el of q('setup').querySelectorAll('[data-example]')){
+          el.textContent=empty?'—':el.dataset.example;
+          if(el.dataset.unit){const unit=document.createElement('span');unit.className='small';unit.textContent=el.dataset.unit;el.append(' ',unit);}
+        }
+        q('weight-a').classList.toggle('invalid',invalid);
+        q('weight-a').setAttribute('aria-invalid',String(invalid));
+        if(invalid)q('weight-a').innerHTML='−20 <span class="small">g</span>';
+        if(infeasible)q('weight-b').innerHTML='1 <span class="small">g</span>';
+        q('weight-error').hidden=!invalid;q('infeasible-message').hidden=!infeasible;
+        q('generate-example').disabled=empty||invalid||infeasible;
+      }
+      function showBudget(){
+        const over=budgetState.value==='over';
+        q('designer-width').innerHTML=(over?'90':'80')+' <span class="small">cm</span>';
+        q('designer-stitches').textContent=over?'90':'80';
+        q('designer-size').textContent=q('pattern-size').textContent=over?'92 × 65 cm':'82 × 65 cm';
+        q('designer-dimensions').textContent='Finished size · '+(over?'90':'80')+' stitches × 63 body rows';
+        q('pattern-dimensions').textContent=(over?'90':'80')+' stitches per row · 63 body rows';
+        q('pattern-stitch-instructions').textContent='Work '+(over?'90':'80')+' stitches per row using the stitch and hook from your swatch.';
+        q('pattern-yarn').textContent='Estimated yarn: '+(over?'299':'266.5')+' g';
+        q('pattern-budgets').textContent=currentNames.a+' '+(over?'202.5 / 180':'180 / 180')+' g · '+currentNames.b+' '+(over?'96.5 / 90':'86.5 / 90')+' g';
+        q('border-weight').textContent=over?'15.5':'14.5';
+        q('usage-a').textContent=over?'202.5 / 180 g':'180 / 180 g';
+        q('usage-b').textContent=over?'96.5 / 90 g':'86.5 / 90 g';
+        q('designer').classList.toggle('over-budget',over);
+        for(const stage of [q('designer'),q('pattern')])for(const blanket of stage.querySelectorAll('.blanket'))blanket.style.aspectRatio=over?'92/65':'82/65';
+        bars[1].style.width=over?'100%':'96.1%';
+        q('budget-ok').hidden=over;q('budget-warning').hidden=!over;q('export-warning').hidden=!over;
+        q('copy-example').disabled=q('download-example').disabled=over;
+      }
+      homeState.addEventListener('change',showHome);setupState.addEventListener('change',showSetup);budgetState.addEventListener('change',showBudget);
+      q('size-mode').addEventListener('change',()=>{const ratio=q('size-mode').selectedIndex===1;q('width-mode').hidden=ratio;q('ratio-mode').hidden=!ratio;});
+      showHome();showSetup();showBudget();
       function updateFromHsv(){setColour(toHex(hsvToRgb(hsv)),true,true);}
       hue.addEventListener('input',()=>{hsv[0]=Number(hue.value);updateFromHsv();});
       function pick(e){const box=spectrum.getBoundingClientRect();hsv[1]=clamp((e.clientX-box.left)/box.width,0,1);hsv[2]=1-clamp((e.clientY-box.top)/box.height,0,1);updateFromHsv();}
