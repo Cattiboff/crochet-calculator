@@ -49,7 +49,7 @@ Starter values for consistent spacing and corners (refine during responsive revi
 - **Inputs:** consistent lighter cream fill and border; visible labels and units, including grams and centimetres.
 - **Actions:** teal for the primary action, secondary actions visually subordinate. Reserve dusty pink for accent/secondary treatments.
 - **Colour picker:** retain the compact yarn colour field in the page layout. Clicking it opens a picker with a visual colour control, editable HEX and RGB values and colour name. Changes to the colour values update the swatch; the chosen colour is stored with the design and reflected in the blanket preview. Do not assume a free-text colour name is a valid colour value.
-- **Blanket preview:** render the actual selected yarn colours and stripe proportions; keep UI chrome separate. No row counter in MVP.
+- **Blanket preview:** render the actual selected yarn colours and generated stripe proportions; keep UI chrome separate. Designer controls are blanket body width, Number of stripes, Consistent/Random stripe widths, and optional border. Generate the preview from these settings instead of exposing an editable stripe list. Detailed stripe instructions belong on the pattern/export page. No row counter in MVP.
 
 ## Starter CSS custom properties
 
@@ -81,7 +81,7 @@ Ensure readable contrast, visible keyboard focus, labelled controls and keyboard
 - Required measurements begin blank; default safety margin is 10%. Show inline validation on blur or attempted progression. Preserve entered values and block generation until required values are valid.
 - Use an actionable warning when either yarn exceeds its usable budget, showing each affected colour's shortage in grams. Keep edited designs and allow local autosave, but block copying or downloading instructions until feasible.
 - First visit has no resume section. A returning visitor with a valid saved project can resume it. One active project is stored locally; ask before replacement.
-- Mobile and desktop are equally supported at launch. Stack the preview and yarn summary above the editor on narrow screens, avoid horizontal overflow, provide touch-friendly actions and a full-width picker.
+- Mobile and desktop are equally supported at launch. Stack the preview and yarn summary above the pattern controls on narrow screens, avoid horizontal overflow, provide touch-friendly actions and a full-width picker.
 - Reviewed mockups include selectors for empty/invalid/infeasible input, saved/unsaved/replacement home state, and valid/over-budget designer and export states.
 
 The mockup uses an illustrative error colour (`#9D3131`) and teal keyboard focus. Verify contrast, final state styling, actual browser behaviour and responsive layouts during implementation; exact error/warning and disabled tokens remain refinable. The mockup is a design reference, not working persistence, calculation or export code.
