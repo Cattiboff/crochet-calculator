@@ -1,6 +1,6 @@
 # Crochet calculator — MVP design system
 
-Status: approved visual direction for Epic 1 (rectangular striped blanket). This document is the source of truth for shared visual values; the [MVP mockups](mvp-mockups.html) show how they apply to each page. Interface states and detailed responsive behaviour are to be agreed separately in #13.
+Status: approved visual direction for Epic 1 (rectangular striped blanket). This document is the source of truth for shared visual values; the [MVP mockups](mvp-mockups.html) show how they apply to each page. The reviewed interface states and responsive behaviour are recorded below and in #13.
 
 ## Visual direction
 
@@ -74,8 +74,14 @@ Starter values for consistent spacing and corners (refine during responsive revi
 
 These are design references rather than application code. Reuse the shared tokens when implementing each screen instead of hard-coding repeated values.
 
-## Accessibility and outstanding state design
+## Accessibility and reviewed interface states
 
 Ensure readable contrast, visible keyboard focus, labelled controls and keyboard-operable interactions. Do not communicate errors, availability or selection through colour alone. Check contrast for actual colour pairings, including accent text and disabled controls.
 
-The following are not yet finalised: exact focus/error/warning tokens, validation and insufficient-yarn states, empty saved-design state, and responsive/mobile component layouts. Resolve these in #13 before considering the MVP design ready.
+- Required measurements begin blank; default safety margin is 10%. Show inline validation on blur or attempted progression. Preserve entered values and block generation until required values are valid.
+- Use an actionable warning when either yarn exceeds its usable budget, showing each affected colour's shortage in grams. Keep edited designs and allow local autosave, but block copying or downloading instructions until feasible.
+- First visit has no resume section. A returning visitor with a valid saved project can resume it. One active project is stored locally; ask before replacement.
+- Mobile and desktop are equally supported at launch. Stack the preview and yarn summary above the editor on narrow screens, avoid horizontal overflow, provide touch-friendly actions and a full-width picker.
+- Reviewed mockups include selectors for empty/invalid/infeasible input, saved/unsaved/replacement home state, and valid/over-budget designer and export states.
+
+The mockup uses an illustrative error colour (`#9D3131`) and teal keyboard focus. Verify contrast, final state styling, actual browser behaviour and responsive layouts during implementation; exact error/warning and disabled tokens remain refinable. The mockup is a design reference, not working persistence, calculation or export code.
