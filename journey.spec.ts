@@ -14,27 +14,35 @@ test("design, export, overspend and resume", async ({ page }) => {
   await expect(page.locator("[data-act=resume]")).toHaveCount(0);
   await click("start");
   await page.locator("form .primary").click();
-  await expect(page.locator("[aria-invalid=true]")).toHaveCount(8);
+  await expect(page.locator("[aria-invalid=true]")).toHaveCount(3);
+  await page.fill("#projectName", "Sea breeze");
+  await page.fill("#color0", "Black");
+  await expect(page.locator("dialog")).toHaveCount(0);
   await click("pick0");
-  await page.fill("#name", "Black");
+  await page.getByText("Custom colour").click();
+  await page.fill("#hex", "#000000");
   await expect(page.locator("#hex")).toHaveValue("#000000");
   await fits();
   await click("done");
   for (const [k, v] of Object.entries({
     a: 200,
-    b: 1,
+    b: 0.01,
     w: 10,
     h: 10,
     st: 10,
     rows: 10,
     g: 5,
-    width: 80,
   }))
     await field(k).fill(String(v));
   await page.locator("form .primary").click();
   await expect(page.getByRole("alert")).toContainText("No feasible");
   await field("b").fill("100");
   await page.locator("form .primary").click();
+  await expect(field("x")).toHaveValue("3");
+  await expect(field("y")).toHaveValue("4");
+  await page.locator("select").first().selectOption("width");
+  await field("width").fill("80");
+  await click("regen");
   await expect(page.locator("#summary")).toContainText("67 rows");
   await fits();
   await click("review");
@@ -75,29 +83,50 @@ test("ratio sizing and recovery from invalid saved edits", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("blanket.v1", "broken"));
   await page.reload();
   await page.getByText("Striped rectangle").click();
-  await page.locator("select").selectOption("ratio");
+  await page.fill("#projectName", "Sunset");
   const field = (k: string) => page.locator("[data-key=" + k + "]");
   for (const [k, v] of Object.entries({
     a: 90,
     b: 110,
-    w: 10,
-    h: 10,
-    st: 10,
-    rows: 10,
-    g: 5,
-    x: 4,
-    y: 3,
   }))
     await field(k).fill(String(v));
   await page.locator("form .primary").click();
+  await expect(page.getByText(/estimated gauge/)).toBeVisible();
+  await field("x").fill("4");
+  await field("y").fill("3");
+  await page.locator("[data-act=regen]").click();
   await expect(page.locator("#summary")).toContainText("68 stitches × 51 rows");
   await field("r0").fill("");
   await page.reload();
-  await page.getByText("Resume design").click();
+  await page.getByText("Resume project").click();
   await expect(field("r0")).toHaveValue("");
   await page.getByText("Review pattern").click();
   await expect(page.locator("[data-act=download]")).toBeDisabled();
   await page.getByText("← Designer").click();
   await field("r0").fill("1");
   await expect(page.locator("#summary")).toContainText("Within yarn budget");
+});
+
+test("project name, presets and optional gauge", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("[data-act=start]").click();
+  await expect(page.getByText(/safety margin/i)).toHaveCount(0);
+  await page.locator("[data-act=pick0]").click();
+  await page.getByRole("button", { name: "Rose", exact: true }).click();
+  await expect(page.locator("#color0")).toHaveValue("Rose");
+  for (const key of ["a", "b", "w"])
+    await page.locator("[data-key=" + key + "]").fill("50");
+  await page.locator("form .primary").click();
+  await expect(page.getByText("Enter a project name.")).toBeVisible();
+  await page.fill("#projectName", "Summer");
+  await page.locator("form .primary").click();
+  await expect(page.locator("[data-key=h]")).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
+  await page.locator("[data-key=w]").fill("");
+  await page.locator("form .primary").click();
+  await expect(page.getByText(/10% of each yarn/)).toBeVisible();
+  await page.reload();
+  await expect(page.locator("main > section").first()).toContainText("Summer");
 });

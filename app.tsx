@@ -1,3 +1,4 @@
+import { HexColorPicker } from "react-colorful";
 import { useState, useEffect, useRef, Fragment, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -16,6 +17,8 @@ const fmt = (x: number) => +x.toFixed(2) || (x ? +x.toPrecision(2) : 0);
 const size = (m: Stats) =>
   fmt(m.w + 2 * m.b) + " × " + fmt(m.h + 2 * m.b) + " cm";
 const key = "blanket.v1";
+const gauge: Field[] = ["w", "h", "st", "rows", "g"];
+const fallback = { w: 10, h: 10, st: 10, rows: 10, g: 5 };
 const required: Field[] = ["a", "b", "margin", "w", "h", "st", "rows", "g"];
 const whole = (k: string) => ["rows", "st"].includes(k) || /^r\d+$/.test(k);
 const valid = (k: string, v: number) =>
@@ -47,6 +50,14 @@ function restore(): Project | null {
       return null;
     for (const k of ["width", "x", "y", "depth"] as const)
       if (!Number.isFinite(s[k])) s[k] = NaN;
+    s.name =
+      typeof s.name === "string" && s.name.trim() ? s.name : "Untitled project";
+    s.margin = 10;
+    s.estimated = !!s.estimated;
+    if (!positive(s.x) || !positive(s.y)) {
+      s.x = 3;
+      s.y = 4;
+    }
     return s;
   } catch {
     return null;
@@ -78,20 +89,56 @@ function Picker({
   done: (c: Color) => void;
   close: () => void;
 }) {
-  const [name, setName] = useState(color.name);
+  const [custom, setCustom] = useState(false);
   const [hex, setHex] = useState(color.hex);
   const channels = (v: string) =>
     [1, 3, 5].map((i) => String(parseInt(v.slice(i, i + 2), 16)));
   const [rgb, setRgb] = useState(channels(hex));
-  const presets: Record<string, string> = {
-    black: "#000000",
-    white: "#ffffff",
-    cream: "#f7f2e8",
-    beige: "#c7b49c",
-    teal: "#176b70",
-    blush: "#edc5cc",
-    navy: "#18274f",
+  const presets = {
+    Rose: "#C85864",
+    Apricot: "#E88E58",
+    Honey: "#E8BF56",
+    Sage: "#82A172",
+    Teal: "#176B70",
+    Denim: "#50759C",
+    Iris: "#766099",
+    Blush: "#EDC5CC",
+    Beige: "#C7B49C",
+    Cream: "#F7F2E8",
+    Black: "#231C1F",
   };
+  function apply(value: string, label: string) {
+    const auto =
+      !color.name.trim() ||
+      (!color.customName &&
+        (Object.keys(presets).includes(color.name) || isHex(color.name)));
+    done({ hex: value, name: auto ? label : color.name, customName: !auto });
+  }
+  if (!custom)
+    return (
+      <Modal close={close}>
+        <h2>Choose colour</h2>
+        <div className="palette">
+          {Object.entries(presets).map(([label, value]) => (
+            <button
+              key={label}
+              title={label}
+              aria-label={label}
+              aria-pressed={value.toLowerCase() === color.hex.toLowerCase()}
+              style={{ background: value }}
+              onClick={() => apply(value, label)}
+            />
+          ))}
+        </div>
+        <hr />
+        <button className="addColor" onClick={() => setCustom(true)}>
+          ＋ Custom colour
+        </button>
+        <div className="actions">
+          <button onClick={close}>Cancel</button>
+        </div>
+      </Modal>
+    );
   function sync(v: string) {
     setHex(v);
     if (isHex(v)) setRgb(channels(v));
@@ -99,72 +146,70 @@ function Picker({
   return (
     <Modal close={close}>
       <h2>Choose colour</h2>
-      <input
-        type="color"
-        aria-label="Visual colour"
-        value={isHex(hex) ? hex : color.hex}
-        onChange={(e) => sync(e.target.value)}
-      />
-      <label>
-        HEX
-        <input id="hex" value={hex} onChange={(e) => sync(e.target.value)} />
-      </label>
-      <div className="rgb">
-        {rgb.map((v, i) => (
-          <label key={i}>
-            {"RGB"[i]}
-            <input
-              type="number"
-              min="0"
-              max="255"
-              value={v}
-              onChange={(e) => {
-                const arr = [...rgb];
-                arr[i] = e.target.value;
-                setRgb(arr);
-                setHex(
-                  arr.every(
-                    (x) =>
-                      x !== "" && Number.isInteger(+x) && +x >= 0 && +x <= 255,
-                  )
-                    ? "#" +
-                        arr
-                          .map((x) => (+x).toString(16).padStart(2, "0"))
-                          .join("")
-                    : "",
-                );
-              }}
-            />
-          </label>
-        ))}
+      <HexColorPicker color={isHex(hex) ? hex : color.hex} onChange={sync} />
+      <div className="colourTools">
+        <i style={{ background: isHex(hex) ? hex : color.hex }} />
+        {"EyeDropper" in window && (
+          <button
+            onClick={async () => {
+              const Dropper = (
+                window as unknown as {
+                  EyeDropper: new () => {
+                    open: () => Promise<{ sRGBHex: string }>;
+                  };
+                }
+              ).EyeDropper;
+              try {
+                sync((await new Dropper().open()).sRGBHex);
+              } catch {
+                /* Selection cancelled */
+              }
+            }}
+          >
+            Pick from screen
+          </button>
+        )}
       </div>
-      <label>
-        Colour name
-        <input
-          id="name"
-          maxLength={40}
-          value={name}
-          list="presets"
-          onChange={(e) => {
-            const v = e.target.value;
-            setName(v);
-            if (Object.hasOwn(presets, v.toLowerCase()))
-              sync(presets[v.toLowerCase()]);
-          }}
-        />
-      </label>
-      <datalist id="presets">
-        {Object.keys(presets).map((n) => (
-          <option key={n}>{n}</option>
-        ))}
-      </datalist>
-      <small>
-        {!isHex(hex)
-          ? "Use #RRGGBB or RGB values from 0 to 255."
-          : !name.trim()
-            ? "Enter a colour name."
-            : ""}
-      </small>
+      <div className="channels">
+        {" "}
+        <label>
+          HEX
+          <input id="hex" value={hex} onChange={(e) => sync(e.target.value)} />
+        </label>
+        <div className="rgb">
+          {rgb.map((v, i) => (
+            <label key={i}>
+              {"RGB"[i]}
+              <input
+                type="number"
+                min="0"
+                max="255"
+                value={v}
+                onChange={(e) => {
+                  const arr = [...rgb];
+                  arr[i] = e.target.value;
+                  setRgb(arr);
+                  setHex(
+                    arr.every(
+                      (x) =>
+                        x !== "" &&
+                        Number.isInteger(+x) &&
+                        +x >= 0 &&
+                        +x <= 255,
+                    )
+                      ? "#" +
+                          arr
+                            .map((x) => (+x).toString(16).padStart(2, "0"))
+                            .join("")
+                      : "",
+                  );
+                }}
+              />
+            </label>
+          ))}
+        </div>
+      </div>
+      <small>{!isHex(hex) && "Use #RRGGBB or RGB values from 0 to 255."}</small>{" "}
       <div className="actions">
         <button data-act="close" onClick={close}>
           Cancel
@@ -172,10 +217,10 @@ function Picker({
         <button
           className="primary"
           data-act="done"
-          disabled={!name.trim() || !isHex(hex)}
-          onClick={() => done({ hex, name: name.trim() })}
+          disabled={!isHex(hex)}
+          onClick={() => apply(hex, hex)}
         >
-          Done
+          OK
         </button>
       </div>
     </Modal>
@@ -197,7 +242,10 @@ function Numeric({
   attempt?: boolean;
 }) {
   const [blur, setBlur] = useState(false);
-  const error = (attempt || blur) && !valid(id, value);
+  const error =
+    (attempt ||
+      (blur && !(gauge.includes(id as Field) && Number.isNaN(value)))) &&
+    !valid(id, value);
   return (
     <label>
       {title}
@@ -237,6 +285,18 @@ function Home({
   const m = saved && review(saved);
   return (
     <>
+      {saved && (
+        <section className="saved">
+          <div>
+            <b>Your saved project</b>
+            <h2>{saved.name}</h2>Striped rectangle ·{" "}
+            {m ? size(m) : "Unfinished project"}
+          </div>
+          <button className="primary" data-act="resume" onClick={resume}>
+            Resume project →
+          </button>
+        </section>
+      )}
       <section className="hero">
         <div>
           <h1>
@@ -256,7 +316,7 @@ function Home({
           <span>
             <strong>Striped rectangle</strong>
             <span>Two colours, custom stripes and an optional border.</span>
-            <b>Design a blanket →</b>
+            <b>Start a project →</b>
           </span>
         </button>
         <div className="card future">
@@ -266,17 +326,6 @@ function Home({
           </span>
         </div>
       </div>
-      {saved && (
-        <section>
-          <h2>Your saved blanket</h2>Striped rectangle ·{" "}
-          {m ? size(m) : "Unfinished design"}
-          <div className="actions">
-            <button className="primary" data-act="resume" onClick={resume}>
-              Resume design →
-            </button>
-          </div>
-        </section>
-      )}
     </>
   );
 }
@@ -336,7 +385,6 @@ function Summary({ p, m }: { p: Project; m: Stats | null }) {
               )}
             </div>
           ))}
-          <p>Usable yarn after {p.margin}% margin</p>
           <b role="status" className={m.ok ? "good" : "error"}>
             {m.ok
               ? "✓ Within yarn budget"
@@ -377,13 +425,13 @@ function Pattern({ p, back }: { p: Project; back: () => void }) {
     link.href = URL.createObjectURL(
       new Blob([text], { type: "text/plain;charset=utf-8" }),
     );
-    link.download = "blanket.txt";
+    link.download = p.name.replace(/[^a-z0-9 _-]/gi, "_") + ".txt";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 5000);
   }
   return (
     <>
-      <h1>Your blanket pattern</h1>
+      <h1>{p.name} · Project pattern</h1>
       <div className="layout">
         <Summary p={p} m={m} />
         <div>
@@ -460,16 +508,33 @@ function App() {
   }
   function submit(keep = false) {
     const setup = page === "setup";
+    const estimated = setup
+      ? gauge.every((k) => Number.isNaN(p[k]))
+      : p.estimated;
+    const project = {
+      ...p,
+      ...(estimated ? fallback : {}),
+      estimated,
+      name: p.name.trim(),
+      colors: p.colors.map((c) => ({ ...c, name: c.name.trim() })),
+    };
     const keys: Field[] = setup
-      ? [
-          ...required,
-          ...(p.mode === "width"
-            ? (["width"] as const)
-            : (["x", "y"] as const)),
-        ]
-      : ["width"];
+      ? ["a", "b", ...(estimated ? [] : gauge)]
+      : p.mode === "ratio"
+        ? ["x", "y"]
+        : ["width"];
     if (p.border) keys.push("depth");
     attempted(true);
+    if (setup && (!project.name || project.colors.some((c) => !c.name))) {
+      document
+        .querySelector<HTMLInputElement>(
+          !project.name
+            ? "#projectName"
+            : "#color" + project.colors.findIndex((c) => !c.name),
+        )
+        ?.focus();
+      return;
+    }
     const bad = keys.find((k) => !valid(k, p[k]));
     if (bad) {
       document
@@ -477,14 +542,13 @@ function App() {
         ?.focus();
       return;
     }
-    const next =
-      keep && p.mode === "width"
-        ? { ...p }
-        : generate(
-            p,
-            setup && p.mode === "ratio",
-            setup ? 0 : 1 - (p.stripes[0]?.c ?? 1),
-          );
+    const next = keep
+      ? project
+      : generate(
+          project,
+          p.mode === "ratio",
+          setup ? 0 : 1 - (p.stripes[0]?.c ?? 1),
+        );
     if (!next) {
       fail(true);
       return;
@@ -497,7 +561,17 @@ function App() {
   const field = (id: Field, title: string, unit?: string) => (
     <Numeric
       key={id}
-      {...{ id, title, unit, attempt }}
+      {...{
+        id,
+        title,
+        unit,
+        attempt:
+          attempt &&
+          !(
+            gauge.includes(id as Field) &&
+            gauge.every((k) => Number.isNaN(p[k]))
+          ),
+      }}
       value={p[id]}
       change={(v) => change({ [id]: v })}
     />
@@ -538,8 +612,8 @@ function App() {
   );
   const notice = error && (
     <div role="alert">
-      No feasible two-colour blanket. Try a smaller width, a different ratio, a
-      thinner border or more yarn. Each colour needs at least one whole row.
+      No feasible two-colour blanket. Try a thinner border or more yarn. Each
+      colour needs at least one whole row.
     </div>
   );
   const list = p.stripes;
@@ -579,9 +653,9 @@ function App() {
         )}
         {replace && (
           <Modal close={() => confirm(false)}>
-            <h2>Start a new blanket?</h2>
+            <h2>Start a new project?</h2>
             <p>
-              Your saved design will be replaced when you generate the new
+              Your saved project will be replaced when you generate the new
               pattern. Export it first to keep a copy.
             </p>
             <div className="actions">
@@ -589,7 +663,7 @@ function App() {
                 Cancel
               </button>
               <button className="primary" onClick={start}>
-                Replace design
+                Replace project
               </button>
             </div>
           </Modal>
@@ -608,7 +682,7 @@ function App() {
         )}
         {page === "setup" && (
           <>
-            <h1>What yarn do you have?</h1>
+            <h1>Project</h1>
             <p>Striped rectangle · Two colours</p>
             <form
               noValidate
@@ -618,6 +692,20 @@ function App() {
               }}
             >
               <section>
+                <label>
+                  Project name
+                  <input
+                    required
+                    id="projectName"
+                    maxLength={80}
+                    value={p.name}
+                    aria-invalid={attempt && !p.name.trim()}
+                    onChange={(e) => change({ name: e.target.value })}
+                  />
+                  {attempt && !p.name.trim() && (
+                    <small>Enter a project name.</small>
+                  )}
+                </label>
                 <h2>Your yarn</h2>
                 <div className="fields">
                   {p.colors.map(({ name, hex }, i) => (
@@ -626,27 +714,50 @@ function App() {
                         <label htmlFor={"color" + i}>
                           Colour {i ? "B" : "A"}
                         </label>
-                        <button
-                          className="picker"
-                          type="button"
-                          id={"color" + i}
-                          data-act={"pick" + i}
-                          onClick={() => setPick(i)}
-                        >
-                          <i style={{ background: hex }} />
-                          {name} ⌄
-                        </button>
+                        <div className="yarnName">
+                          <button
+                            type="button"
+                            aria-label={"Choose colour " + (i ? "B" : "A")}
+                            data-act={"pick" + i}
+                            onClick={() => setPick(i)}
+                          >
+                            <i style={{ background: hex }} />
+                          </button>
+                          <input
+                            id={"color" + i}
+                            maxLength={40}
+                            value={name}
+                            aria-invalid={attempt && !name.trim()}
+                            onChange={(e) =>
+                              change({
+                                colors: p.colors.map((c, j) =>
+                                  i === j
+                                    ? {
+                                        ...c,
+                                        customName: true,
+                                        name: e.target.value,
+                                      }
+                                    : c,
+                                ),
+                              })
+                            }
+                          />
+                        </div>
+                        {attempt && !name.trim() && (
+                          <small>Enter a colour name.</small>
+                        )}
                       </div>
                       {field(i ? "b" : "a", "Weight available", "g")}
                     </Fragment>
                   ))}
-                  {field("margin", "Safety margin", "%")}
                 </div>
               </section>
               <section>
-                <h2>Your gauge swatch</h2>
+                <h2>Your gauge swatch (optional)</h2>
                 <p>
-                  Measure and weigh a swatch, then unravel it to reuse the yarn.
+                  Leave all five fields blank for an estimate based on a 10 × 10
+                  cm swatch with 10 stitches, 10 rows and 5 g of yarn. For a
+                  closer estimate, measure and weigh your own swatch.
                 </p>
                 <div className="fields">
                   {field("w", "Width", "cm")}
@@ -654,37 +765,6 @@ function App() {
                   {field("st", "Stitches")}
                   {field("rows", "Rows")}
                   {field("g", "Swatch weight", "g")}
-                </div>
-              </section>
-              <section>
-                <h2>Blanket size</h2>
-                <p>
-                  We’ll find the largest blanket that fits your yarn and size
-                  preference.
-                </p>
-                <label>
-                  Size preference
-                  <select
-                    value={p.mode}
-                    onChange={(e) =>
-                      change({
-                        mode: e.target.value === "width" ? "width" : "ratio",
-                      })
-                    }
-                  >
-                    <option value="width">Body width</option>
-                    <option value="ratio">Body aspect ratio</option>
-                  </select>
-                </label>
-                <div className="fields">
-                  {p.mode === "width" ? (
-                    field("width", "Preferred body width", "cm")
-                  ) : (
-                    <>
-                      {field("x", "Width ratio")}
-                      {field("y", "Height ratio")}
-                    </>
-                  )}
                 </div>
               </section>
               <section>{border}</section>
@@ -707,12 +787,41 @@ function App() {
         )}
         {page === "designer" && (
           <>
-            <h1>Design your blanket</h1>
-            <p>Adjust your stripes or regenerate to fit your available yarn.</p>
+            <h1>{p.name}</h1>
+            <p>
+              We reserve 10% of each yarn as a safety margin.
+              {p.estimated && " Measurements use the estimated gauge."}
+            </p>
             <div className="layout">
               <Summary p={p} m={review(p)} />
               <div>
-                {field("width", "Body width before border", "cm")}
+                <label>
+                  Project sizing
+                  <select
+                    value={p.mode}
+                    onChange={(e) =>
+                      change({
+                        mode: e.target.value === "width" ? "width" : "ratio",
+                      })
+                    }
+                  >
+                    <option value="ratio">Width to height ratio</option>
+                    <option value="width">Body width</option>
+                  </select>
+                </label>
+                {p.mode === "ratio" ? (
+                  <>
+                    <div className="fields">
+                      {field("x", "Width ratio")}
+                      {field("y", "Height ratio")}
+                    </div>
+                    <p>
+                      Regenerate to apply the ratio and replace your stripes.
+                    </p>
+                  </>
+                ) : (
+                  field("width", "Body width before border", "cm")
+                )}
                 <h2>Stripes</h2>
                 {list.map(({ c, r }, i) => (
                   <div className="stripe" key={i}>
@@ -783,10 +892,19 @@ function App() {
               <button
                 onClick={() => {
                   edit(true);
+                  if (p.estimated)
+                    setProject({
+                      ...p,
+                      w: NaN,
+                      h: NaN,
+                      st: NaN,
+                      rows: NaN,
+                      g: NaN,
+                    });
                   go("setup");
                 }}
               >
-                Edit setup
+                Edit project
               </button>
               <button data-act="regen" onClick={() => submit()}>
                 Regenerate
@@ -811,6 +929,7 @@ function instructions(p: Project, m: Stats) {
   let row = 1;
   const yarn = (i: number) => (i ? "B" : "A") + " · " + p.colors[i].name;
   return [
+    p.name,
     `Striped rectangle · ${size(m)} finished`,
     `Work ${m.n} stitches per row using the stitch and hook from your swatch. Work ${m.rows} rows in total.`,
     "",
