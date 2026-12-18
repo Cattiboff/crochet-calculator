@@ -1,4 +1,4 @@
-export type Color = { name: string; hex: string };
+export type Color = { customName?: boolean; name: string; hex: string };
 export type Stripe = { c: number; r: number };
 export type Field =
   | "a"
@@ -14,6 +14,8 @@ export type Field =
   | "x"
   | "y";
 export type Project = Record<Field, number> & {
+  name: string;
+  estimated: boolean;
   colors: Color[];
   stripes: Stripe[];
   mode: "width" | "ratio";
@@ -21,6 +23,8 @@ export type Project = Record<Field, number> & {
   border: boolean;
 };
 export const fresh = (): Project => ({
+  name: "",
+  estimated: true,
   a: NaN,
   b: NaN,
   w: NaN,
@@ -29,11 +33,11 @@ export const fresh = (): Project => ({
   rows: NaN,
   g: NaN,
   width: NaN,
-  x: NaN,
-  y: NaN,
+  x: 3,
+  y: 4,
   margin: 10,
   depth: 1,
-  mode: "width",
+  mode: "ratio",
   side: 1,
   border: false,
   stripes: [],
